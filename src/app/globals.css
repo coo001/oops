@@ -1,26 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;700&display=swap");
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css");
+@import url("https://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Paper */
+  --color-paper-50: #FAF3E2;
+  --color-paper-100: #F4E9D2;
+  --color-paper-200: #E8D9B8;
+  --color-paper-300: #D9C496;
+  --color-paper-400: #B89F6A;
+
+  /* Ink */
+  --color-ink-100: #6B5E4E;
+  --color-ink-300: #3D2E1F;
+  --color-ink-500: #1F1B16;
+  --color-ink-900: #0F0C09;
+
+  /* Stamp */
+  --color-stamp-red: #A82828;
+  --color-stamp-red-dark: #7A1717;
+  --color-stamp-gold: #9C7A2E;
+  --color-stamp-gold-dark: #6E5520;
+  --color-stamp-black: #231C16;
+
+  /* Fonts */
+  --font-serif: "Nanum Myeongjo", "Noto Serif KR", serif;
+  --font-mono: "D2Coding", "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Shadow */
+  --shadow-paper: 0 2px 8px rgba(31, 27, 22, 0.08), 0 12px 32px rgba(31, 27, 22, 0.05);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* { box-sizing: border-box; }
+
+html, body {
+  background-color: var(--color-paper-100);
+  color: var(--color-ink-500);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 25% 20%, rgba(184, 159, 106, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 75% 70%, rgba(184, 159, 106, 0.04) 0%, transparent 40%);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Animations */
+@keyframes paper-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(var(--rand-rotate, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--rand-rotate, 0deg));
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes stamp-down {
+  0% {
+    opacity: 0;
+    transform: scale(1.6) rotate(var(--stamp-rotate, 0deg));
+    filter: blur(2px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.92) rotate(var(--stamp-rotate, 0deg));
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(1) rotate(var(--stamp-rotate, 0deg));
+  }
+}
+
+@keyframes paper-jiggle {
+  0%, 100% { transform: rotate(var(--rand-rotate, 0deg)); }
+  30% { transform: rotate(calc(var(--rand-rotate, 0deg) - 1deg)); }
+  60% { transform: rotate(calc(var(--rand-rotate, 0deg) + 0.6deg)); }
+}
+
+@keyframes toast-rise {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.animate-paper-rise {
+  opacity: 0;
+  animation: paper-rise 250ms ease-out forwards;
+}
+.animate-stamp-down {
+  opacity: 0;
+  animation: stamp-down 220ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: 80ms;
+}
+.animate-paper-jiggle {
+  animation: paper-jiggle 400ms ease-in-out;
+}
+.animate-toast-rise {
+  animation: toast-rise 200ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-paper-rise,
+  .animate-stamp-down,
+  .animate-paper-jiggle,
+  .animate-toast-rise {
+    animation-duration: 100ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+  }
 }
